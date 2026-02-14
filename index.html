@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adventure Story</title>
+</head>
+<body>
+
+<h2>Write Your Adventure Story (One line per line)</h2>
+
+<textarea id="storyInput" rows="10" cols="50"></textarea><br><br>
+
+<button onclick="saveStory()">Start Story</button>
+
+<h3 id="output"></h3>
+
+<button onclick="nextLine()">Enter (Next)</button>
+<button onclick="exitStory()">Exit</button>
+
+<script>
+async function saveStory() {
+    const text = document.getElementById("storyInput").value;
+    const lines = text.split("\n");
+
+    await fetch("/save-story", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lines })
+    });
+
+    alert("Story Saved! Click Enter to start.");
+}
+
+async function nextLine() {
+    const res = await fetch("/next");
+    const data = await res.json();
+    document.getElementById("output").innerText = data.line;
+}
+
+async function exitStory() {
+    const res = await fetch("/exit");
+    const data = await res.json();
+    document.getElementById("output").innerText = data.line;
+}
+</script>
+
+</body>
+</html>
